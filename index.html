@@ -210,7 +210,26 @@ h1{display:flex;margin-inline-end:auto}
 #bk .bk-s{border-color:transparent;background:var(--ia-key);color:var(--ia-on)}#bk button:active{transform:scale(.96)}
 #bk button:focus-visible{outline:2px solid var(--ia-key);outline-offset:3px}
 @media print{#bk{display:none}}@media(prefers-reduced-motion:reduce){#bk,#bk p{transition:none!important}}
-#bk{--ia-r:12px}#bk p{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-style:italic;font-size:22px;line-height:1.2}
+/* ═══ one file for all apps ═══ */
+#kp{position:fixed;inset:0;z-index:99998;display:flex;padding:18px;background:var(--ia-dim);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+#kp.on{opacity:1;visibility:visible;transition:opacity .25s}
+#kp .kp-c{position:relative;box-sizing:border-box;width:100%;max-width:390px;margin:auto;padding:30px 24px 16px;border:1px solid var(--ia-line);border-radius:var(--ia-r,28px);background:var(--ia-bg);color:var(--ia-ink);text-align:center;font-size:17.5px;line-height:1.45;letter-spacing:0;text-transform:none;transform:translateY(26px) scale(.97);transition:transform .45s cubic-bezier(.2,.9,.22,1)}
+#kp.on .kp-c{transform:none}
+#kp h2{margin:0 0 6px;padding:0;font-family:var(--ia-h,inherit);font-weight:var(--ia-hw,600);font-size:25px;line-height:1.25;letter-spacing:0;color:var(--ia-key);text-align:center}
+#kp p{margin:0 auto;color:var(--ia-soft);font-size:17px;line-height:1.45;text-align:center;text-wrap:balance}#kp p b{color:var(--ia-ink);font-weight:600}
+#kp .kp-n{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:8px;margin:20px 0}
+#kp .kp-n div{padding:12px 2px 10px;border:1px solid var(--ia-line);border-radius:var(--ia-b,16px);font-size:15px;line-height:1.2;color:var(--ia-soft)}#kp .kp-n b{display:block;margin-bottom:3px;font-family:var(--ia-h,inherit);font-weight:var(--ia-hw,600);font-size:27px;line-height:1.1;color:var(--ia-key)}
+#kp .kp-h{margin:14px 0 18px;padding:12px 14px;border-radius:var(--ia-b,16px);background:var(--ia-chip);color:var(--ia-ink);font-size:16px;text-align:left;text-wrap:pretty}
+#kp button{display:block;box-sizing:border-box;width:100%;min-height:52px;margin:0;padding:0 12px;border:0;border-radius:var(--ia-b,17px);background:none;color:var(--ia-soft);font:inherit;font-size:17px;font-weight:600;letter-spacing:0;text-transform:none;cursor:pointer;box-shadow:none;transition:transform .3s cubic-bezier(.3,1.6,.45,1)}
+#kp .kp-go{background:var(--ia-key);color:var(--ia-on);font-weight:700;font-size:18px}#kp button:active{transform:scale(.97)}#kp button:focus-visible{outline:2px solid var(--ia-key);outline-offset:3px}
+#kp .kp-go+button{margin-top:6px}#kp .kp-m{margin:12px 0 0;font-size:15px}
+#kp .kp-ok{width:84px;height:84px;margin:0 auto 12px;display:block;overflow:visible}#kp .kp-ok path{fill:none;stroke:var(--ia-key);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}#kp .kp-ok .kp1{animation:kpA .8s cubic-bezier(.3,1.4,.45,1) both}#kp .kp-ok .kp2{animation:kpB .8s cubic-bezier(.3,1.4,.45,1) both}#kp .kp-ok .kp3{stroke-width:3;stroke-dasharray:1 2;animation:kpK .45s .5s cubic-bezier(.4,0,.2,1) both}
+@keyframes kpA{from{transform:scale(.3) rotate(-90deg);opacity:0}}@keyframes kpB{from{transform:scale(.3) rotate(135deg);opacity:0}to{transform:rotate(45deg)}}@keyframes kpK{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#bk small{display:block;margin-top:5px;font-size:15.5px;line-height:1.35;color:var(--ia-soft);font-family:inherit;font-weight:400;font-style:normal}
+#bk.ok p{transform:none!important}#bk.ok p{margin:0}#bk.ok div{display:none}
+@media print{#kp{display:none!important}}@media(prefers-reduced-motion:reduce){#kp,#kp *{transition:none!important;animation:none!important}#kp .kp-ok .kp2{transform:rotate(45deg)}}
+@media(max-width:350px){#kp .kp-n{grid-template-columns:1fr 1fr}}
+#bk{--ia-r:12px}#bk p{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-style:italic;font-size:22px;line-height:1.2}#kp h2{font-style:italic;font-size:28px}#kp .kp-n b{font-style:italic}
 </style>
 </head>
 <body>
@@ -243,8 +262,8 @@ h1{display:flex;margin-inline-end:auto}
 <div class="scrim" id="wuScrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wuH"><div class="grab"></div><h2 class="h" id="wuH" data-t="warmUp"></h2><p data-t="warmSub"></p><div id="wuList" style="margin-top:10px"></div>
   <div class="sa" style="position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom));margin:10px -20px -22px;padding:14px 20px 22px;background:var(--card)"><button class="btn cut act h" onclick="closeSheets()" data-t="close"></button><button class="btn cut act h volt" onclick="startWarmup()" data-t="startGuided"></button></div></div></div>
 <div class="scrim" id="menuScrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="meH"><div class="grab"></div><h2 class="h" id="meH" data-t="yourData"></h2><p data-t="dataSub"></p>
-  <div class="sa col"><button class="btn cut act h volt" onclick="exportData()" data-t="exportBackup"></button><button class="btn cut act h" onclick="$('importFile').click()" data-t="importBackup"></button><button class="btn cut act h" id="instBtn" data-install onclick="closeSheets();setTimeout(installApp,240)"></button></div>
-  <input type="file" id="importFile" accept="application/json,.json" hidden onchange="importData(event)"><p data-t="dataNote" style="margin-top:20px"></p>
+  <div class="sa col"><button class="btn cut act h volt" onclick="exportData()" data-t="exportBackup"></button><button class="btn cut act h" onclick="importData()" data-t="importBackup"></button><button class="btn cut act h" id="instBtn" data-install onclick="closeSheets();setTimeout(installApp,240)"></button></div>
+  <p data-t="dataNote" style="margin-top:20px"></p>
   <div class="sa"><button class="btn cut act h bad" onclick="resetAll()" data-t="resetEverything"></button></div></div></div>
 <div class="scrim" id="langScrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="laH"><div class="grab"></div><h2 class="h" id="laH" data-t="lang"></h2><div id="langOpts"></div></div></div>
 <div class="scrim" id="askScrim"><div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="askT"><div class="grab"></div><p id="askT" style="font-size:19px;color:var(--ink)"></p><div class="sa"><button class="btn cut act h" onclick="closeSheets()" data-t="close"></button><button class="btn cut act h bad" id="askYes"></button></div></div></div>
@@ -317,7 +336,7 @@ const LANG={
   highest:'Highest value', lowest:'Lowest value', del:'Delete', save:'Save', close:'Close',
   warmSub:'A six-minute dynamic warm-up — raise the heart rate, open the joints, prime the muscles. Move with control, breathe steady.',
   startGuided:'Start guided ▶', yourData:'Your data', dataSub:'Everything is stored privately on this device. Keep a backup, or move it to another device.',
-  exportBackup:'⇣ Export backup', importBackup:'⇡ Import backup',
+  exportBackup:'⇣ Back up everything', importBackup:'⇡ Restore a backup',
   dataNote:'Built on the hadith of the strong believer. Train your body as an amānah, and let it serve your worship. May Allah make you strong upon His obedience.',
   resetEverything:'Reset everything',
   moveOf:'Move # of @', warmDoneT:'Warm-up done', warmDoneC:'Body primed. Now train hard, with the intention of strength for His obedience.',
@@ -358,7 +377,7 @@ const LANG={
   highest:'Höchste Wert', lowest:'Niedrigste Wert', del:'Löschen', save:'Speichern', close:'Schließen',
   warmSub:'Ein sechsminütiges dynamisches Aufwärmen — Puls hoch, Gelenke öffnen, Muskeln vorbereiten. Bewege dich kontrolliert, atme ruhig.',
   startGuided:'Geführt starten ▶', yourData:'Deine Daten', dataSub:'Alles wird privat auf diesem Gerät gespeichert. Erstelle eine Sicherung oder übertrage sie auf ein anderes Gerät.',
-  exportBackup:'⇣ Sicherung exportieren', importBackup:'⇡ Sicherung importieren',
+  exportBackup:'⇣ Alles sichern', importBackup:'⇡ Sicherung einspielen',
   dataNote:'Trainiere deinen Körper als Amāna und diene mit all deiner Kraft deinem edlen Herrn. Möge Allah dich stark machen in Seinem Gehorsam.',
   resetEverything:'Alles zurücksetzen',
   moveOf:'Übung # von @', warmDoneT:'Aufwärmen fertig', warmDoneC:'Körper bereit. Trainiere jetzt hart, mit der Absicht der Kraft für Seinen Gehorsam.',
@@ -396,32 +415,139 @@ const KEY="quwwa_v1",LKEY="quwwa_lang";
 let DB=null,sel=null,editId=null,unitPick="reps",dirPick="up";
 const read=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
 function adopt(d){DB=d;if(!DB.logs||typeof DB.logs!=="object")DB.logs={};DB.ex=DB.ex.filter(e=>e&&e.id!=null);sel=exById(DB.sel)?DB.sel:DB.ex[0]?DB.ex[0].id:null;}
-/* ═══ BACKUP ═══ once a month, or after ten new entries, one quiet card asks for a copy outside the browser */
+/* ═══ KEEP ═══ one file for the roadmap, Fawāʾid, Miqāt, Layl and QUWWA. All of them live on the same address, so each can save and bring back everything.
+   Where the browser allows it, the same file is written again each time; elsewhere it keeps the same name. */
 const BACKUP=(()=>{
-  const MONTH=30*864e5; let o=null,el=null,tm=0;
-  const de=()=>document.documentElement.lang.slice(0,2)==="de";
-  const rd=()=>{try{const v=JSON.parse(localStorage.getItem(o.key));return v&&v.t>0?v:null;}catch(e){return null;}};
-  const wr=(t,n)=>{try{localStorage.setItem(o.key,JSON.stringify({t,n}));}catch(e){}};
-  const due=()=>{ // is there something to keep, and has it been long enough?
-    if(!o.has())return false; const now=Date.now(),c=o.count();let s=rd();
-    if(!s){s={t:now,n:0};wr(now,0);} if(s.t>now||s.n>c){s={t:Math.min(s.t,now),n:Math.min(s.n,c)};wr(s.t,s.n);}
-    return now-s.t>=MONTH||c-s.n>=10; };
-  function check(wait){ clearTimeout(tm); if(!o||el)return; tm=setTimeout(()=>{if(el||!due())return; if(document.hidden||o.busy()){check(4000);return;} show();},wait||0); }
-  function show(){
-    const g=de(); el=document.createElement("div");el.id="bk";el.setAttribute("role","region");el.setAttribute("aria-label",g?"Sicherung":"Backup");
-    el.innerHTML=`<p role="status"></p><div><button type="button" class="bk-l">${g?"Später":"Later"}</button><button type="button" class="bk-s">${g?"Sichern":"Save a copy"}</button></div>`;
-    el.querySelector(".bk-l").onclick=()=>{wr(Date.now(),o.count());hide();}; el.querySelector(".bk-s").onclick=()=>o.save();
-    document.body.appendChild(el);void el.offsetWidth;el.classList.add("on"); el.firstChild.textContent=o.text[g?"de":"en"];
+  const ST="talib_keep",FILE="Talib-al-Ilm-Backup.json",DAY=864e5,NOTES="talib-al-ilm-v3",PLAN="talib_planner_v3",GYM="quwwa_v1";
+  const KEYS=["talib_progress","talib_reviews","talib_paths","talib_specs","talib_madhab","talib_theme",PLAN,"talib_planner_lang","layl_times","layl_fmt","layl_lang",GYM,"quwwa_lang","fawaaid-lang",NOTES];
+  const W={de:{h:"Alles sichern",p:"Eine Datei für Wegweiser, Fawāʾid, Miqāt und QUWWA.",go:"Jetzt sichern",back:"Sicherung einspielen",shut:"Schließen",later:"Später",save:"Sichern",card:"Sichere alle deine Daten",never:"Noch keine Sicherung vorhanden.",last:"Zuletzt gesichert: <b>#</b>",swap:"Ersetzt die Sicherung vom #.",swapped:"Die Sicherung vom # wurde ersetzt.",auto:"Automatisch gesichert",ok:"Gesichert",not:"PDFs und Aufnahmen sind nicht dabei.",every:"Du wirst alle zwei Wochen erinnert, wenn Neues dazugekommen ist.",
+      pick:"Wähle einmal, wo die Datei liegen soll. Danach wird sie jedes Mal automatisch ersetzt.",same:"Die Datei wird automatisch ersetzt.",ios:"Wähle „In Dateien sichern“.",ios2:"Wähle „In Dateien sichern“, denselben Ordner und dann „Ersetzen“.",share:"Speichere die Datei an einem Ort, den du wiederfindest.",dl:"Die Datei liegt danach in deinen Downloads.",dl2:"Dein Browser legt eine neue Datei an. Die ältere kannst du danach löschen.",
+      n:[["Text","Texte"],["Notiz","Notizen"],["Aufgabe","Aufgaben"],["Übung","Übungen"]],empty:"Es gibt noch nichts zu sichern.",q:"Sicherung einspielen?",from:"Vom <b>#</b>",keep:"Was auf diesem Gerät schon da ist, bleibt erhalten.",take:"Einspielen",no:"Nicht jetzt",done:"Alles ist wieder da",fine:"Fertig",bad:"Diese Datei ist keine Sicherung dieser Apps.",err:"Die Datei konnte nicht gespeichert werden.",full:"Dein Browser kann gerade nichts mehr speichern. Gib etwas Speicher frei und lade die Seite neu."},
+    en:{h:"Back up everything",p:"One file for the roadmap, Fawāʾid, Miqāt and QUWWA.",go:"Back up now",back:"Restore a backup",shut:"Close",later:"Later",save:"Back up",card:"Back up all your data",never:"No backup yet.",last:"Last backup: <b>#</b>",swap:"Replaces the backup from #.",swapped:"The backup from # has been replaced.",auto:"Backed up automatically",ok:"Backed up",not:"PDFs and recordings are not included.",every:"You get a reminder every two weeks if there is something new.",
+      pick:"Choose once where the file should be. After that it is replaced automatically every time.",same:"The file is replaced automatically.",ios:"Choose “Save to Files”.",ios2:"Choose “Save to Files”, the same folder and then “Replace”.",share:"Save the file in a place where you will find it again.",dl:"You will find the file in your downloads.",dl2:"Your browser creates a new file. You can delete the older one afterwards.",
+      n:[["text","texts"],["note","notes"],["task","tasks"],["exercise","exercises"]],empty:"There is nothing to back up yet.",q:"Restore this backup?",from:"From <b>#</b>",keep:"Whatever is already on this device stays.",take:"Restore",no:"Not now",done:"Everything is back",fine:"Done",bad:"This file is not a backup of these apps.",err:"The file could not be saved.",full:"Your browser cannot save anything right now. Free up some storage and reload the page."}};
+  const lg=()=>document.documentElement.lang.slice(0,2)==="de"?"de":"en",w=(k,x)=>{const s=W[lg()][k];return x==null?s:s.replace("#",x);};
+  const get=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},put=(k,v)=>{try{localStorage.setItem(k,v);return true;}catch(e){return false;}},obj=s=>{try{const v=JSON.parse(s);return v&&typeof v==="object"?v:null;}catch(e){return null;}};
+  const state=()=>obj(get(ST))||{},keep=s=>put(ST,JSON.stringify(s)),day=t=>new Date(t).toLocaleDateString(lg()==="de"?"de-DE":"en-GB",{day:"numeric",month:"long",...(new Date(t).getFullYear()!==new Date().getFullYear()?{year:"numeric"}:{})});
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1,touch=matchMedia("(pointer:coarse)").matches;
+  const same="showSaveFilePicker" in window&&self===top&&isSecureContext;
+  let o={},el=null,tm=0,ready=null,busy=false;
+
+  /* reading the stores of Fawāʾid without creating them where it was never opened */
+  const openDB=(n,make)=>new Promise((ok,no)=>{let r;try{r=indexedDB.open(n,1);}catch(e){return no(e);} r.onupgradeneeded=()=>{make?make(r.result):r.transaction.abort();};r.onsuccess=()=>ok(r.result);r.onerror=e=>{if(e.preventDefault)e.preventDefault();no(r.error);};r.onblocked=()=>no(0);});
+  async function rows(n,s){try{const db=await openDB(n);return await new Promise(ok=>{const a=[];let c;try{c=db.transaction(s).objectStore(s).openCursor();}catch(e){db.close();return ok(a);}c.onsuccess=()=>{const x=c.result;if(x){a.push([x.key,x.value]);x.continue();}else{db.close();ok(a);}};c.onerror=()=>{db.close();ok(a);};});}catch(e){return [];}}
+  async function write(n,s,list){if(!list.length)return;const db=await openDB(n,d=>d.createObjectStore(s));await new Promise((ok,no)=>{const t=db.transaction(s,"readwrite"),q=t.objectStore(s);list.forEach(([k,v])=>q.put(v,k));t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error);});db.close();}
+
+  const tasks=p=>p?Object.values(p).filter(Array.isArray).reduce((n,l)=>n+l.length,0):0;
+  const count=(ls,notes)=>[Object.values(obj(ls.talib_progress)||{}).filter(v=>v==="finished").length,notes,tasks(obj(ls[PLAN])),((obj(ls[GYM])||{}).ex||[]).length];
+  const here=()=>{const ls={};KEYS.forEach(k=>{const v=get(k);if(v!=null)ls[k]=v;});return ls;};
+  /* does something differ from the last copy? ticked tasks do not count, they change every day */
+  function mark(ls){const s=[ls.talib_progress,ls.talib_reviews,ls.talib_paths,ls.talib_specs,(ls[PLAN]||"").replace(/"(done|dk|fin)":("[^"]*"|\w+),?/g,""),ls[GYM],(String(ls[NOTES]||"").match(/"updatedAt":\d+/g)||[]).join()].join("|");let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)+s.length;}
+  const notesIn=ls=>(String(ls[NOTES]||"").match(/"updatedAt":\d+/g)||[]).length;
+
+  async function collect(){
+    if(o.flush)try{o.flush();}catch(e){} const ls=here(),m=mark(ls),c0=count(ls,notesIn(ls)),by=new Map((obj(ls[NOTES])||[]).filter(d=>d&&d.id).map(d=>[d.id,d])); delete ls[NOTES];
+    (await rows("fawaaid-notes","d")).forEach(([id,v])=>{const d=by.get(id);if(v&&v.s&&(!d||v.u>d.updatedAt)){const x=obj(v.s);if(x)by.set(id,x);}});
+    const pdf=new Map(await rows("fawaaid-pdfs","m")),notes=[...by.values()].map(d=>{const p=d.pdf&&pdf.get(d.pdf.id);return p?{...d,pdf:{id:p.id,name:p.name,...(p.off?{off:p.off}:{})}}:d;}),covers={}; (await rows("fawaaid-covers","c")).forEach(([k,v])=>{if(by.has(k)&&typeof v==="string")covers[k]=v;});
+    const n=count(ls,notes.length); return{n,m,c:c0.reduce((a,b)=>a+b),text:JSON.stringify({app:"talib-al-ilm",v:1,date:new Date().toISOString(),ls,notes,covers},null,1)};
   }
+  const prep=()=>{const t=Date.now();ready={t,p:collect()};return ready.p;};
+  const data=()=>ready&&Date.now()-ready.t<20000?ready.p:prep();
+
+  /* the chosen file is remembered, so that it can be written again */
+  const handle=async()=>{if(!same)return null;const r=(await rows("talib-keep","h")).find(x=>x[0]==="f");return r?r[1]:null;};
+  async function fill(h,text){const f=await h.createWritable();await f.write(text);await f.close();}
+  function saved(d){const s=state(),old=s.t;keep({t:Date.now(),m:d.m,n:d.c});return old;}
+  async function save(quiet){
+    if(busy)return null; busy=true;
+    try{ const d=await data(); ready=null; if(!d.c){if(!quiet)say(w("empty"));return null;}
+      if(same){ let h=await handle(),how=false;
+        if(h)try{ if((await h.queryPermission({mode:"readwrite"}))==="granted"||!quiet&&(await h.requestPermission({mode:"readwrite"}))==="granted"){await fill(h,d.text);how=true;}else if(quiet)return null; }catch(e){if(quiet)return null;}
+        if(!how){ h=await window.showSaveFilePicker({suggestedName:FILE,id:"talib",types:[{accept:{"application/json":[".json"]}}]}); await fill(h,d.text); write("talib-keep","h",[["f",h]]).catch(()=>{}); const old=saved(d); return{old:0,was:old}; }
+        return{old:saved(d)}; }
+      const type="application/json";
+      if(touch&&navigator.canShare){const f=new File([d.text],FILE,{type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:FILE});saved(d);return{old:0};}}
+      const url=URL.createObjectURL(new Blob([d.text],{type})),a=document.createElement("a");a.href=url;a.download=FILE;a.rel="noopener";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);saved(d);return{old:0};
+    }catch(e){ if(!(e&&e.name==="AbortError")&&!quiet)say(w("err")); return null; } finally{busy=false;}
+  }
+
+  /* ── the reminder ── */
+  const fresh=()=>{const ls=here(),s=state(),c=count(ls,notesIn(ls)).reduce((a,b)=>a+b),m=mark(ls);return{s,c,on:c>0&&m!==s.m};};
+  function due(){ const{s,c,on}=fresh(),now=Date.now(); if(c>0&&!s.f&&!s.t){s.f=now;keep(s);} if(!on||s.z>now)return false; return s.t?now-s.t>=14*DAY||c-(s.n||0)>=10:now-s.f>=3*DAY||c>=10; }
+  function check(wait){ clearTimeout(tm); if(el)return; tm=setTimeout(async()=>{
+      if(el)return; if(document.hidden||o.busy&&o.busy()||kp){check(4000);return;}
+      const f=fresh(); if(same&&f.on&&f.s.t&&Date.now()-f.s.t>=DAY){ const h=await handle(); let p="";try{p=h?await h.queryPermission({mode:"readwrite"}):"";}catch(e){} if(p==="granted"){const r=await save(true);if(r){card(w("auto")+" ✓",r.old?w("swapped",day(r.old)):"",true);return;}} }   // nothing to ask: the file is simply replaced
+      if(due())remind(); },wait||0); }
+  function card(t,s,ok){ if(el)el.remove(); el=document.createElement("div");el.id="bk";el.setAttribute("role","region");el.setAttribute("aria-label",w("h"));el.innerHTML='<p role="status"></p>'+(ok?"":`<div><button type="button" class="bk-l">${w("later")}</button><button type="button" class="bk-s">${w("save")}</button></div>`);
+    if(ok)el.classList.add("ok"); document.body.appendChild(el);void el.offsetWidth;el.classList.add("on");words(t,s); if(ok)setTimeout(hide,5200); }
+  const words=(t,s)=>{const p=el.firstChild;p.textContent=t;if(s){const m=document.createElement("small");m.textContent=s;p.appendChild(m);}};
+  async function remind(){
+    prep(); const s=state(),h=await handle(); if(el)return; card(w("card"),hint(s,!!h));
+    el.querySelector(".bk-l").onclick=()=>{const s=state();s.z=Date.now()+3*DAY;keep(s);hide();};
+    el.querySelector(".bk-s").onclick=async()=>{const r=await save();if(!r||!el)return;el.classList.add("ok");words(w("ok")+" ✓",r.old?w("swapped",day(r.old)):"");setTimeout(hide,r.old?4200:1800);};
+  }
+  const hint=(s,h)=>same?(h&&s.t?w("swap",day(s.t)):w("p")):ios?w(s.t?"ios2":"ios"):touch&&navigator.canShare?w("p"):s.t?w("dl2"):w("p");
   function hide(){const e=el;if(!e)return;el=null;e.classList.remove("on");e.inert=true;setTimeout(()=>e.remove(),420);}
-  return{ start(x){o=x;check(5000);}, check,
-    // a copy exists now: the count starts again
-    done(){ if(!o)return;wr(Date.now(),o.count());clearTimeout(tm); if(el){el.classList.add("ok");el.firstChild.textContent=de()?"Gesichert ✓":"Saved ✓";setTimeout(hide,1500);} } };
+
+  /* ── the window ── */
+  let kp=null,was=null;
+  function win(html){ if(!kp){was=document.activeElement;kp=document.createElement("div");kp.id="kp";kp.setAttribute("role","dialog");kp.setAttribute("aria-modal","true");kp.setAttribute("aria-labelledby","kp-h");kp.onclick=e=>{if(e.target===kp)shut();};document.body.appendChild(kp);void kp.offsetWidth;} kp.innerHTML='<div class="kp-c">'+html+'</div>';kp.classList.add("on");const b=kp.querySelector(".kp-go")||kp.querySelector("button");if(b)b.focus({preventScroll:true});if(o.layer)o.layer(); }
+  function shut(){const e=kp;if(!e)return;kp=null;e.classList.remove("on");e.inert=true;setTimeout(()=>e.remove(),260);if(was&&was.focus)was.focus({preventScroll:true});was=null;if(o.layer)o.layer();}
+  const on=(q,f)=>{kp.querySelector(q).onclick=f;},nums=n=>'<div class="kp-n">'+n.map((x,i)=>x?`<div><b>${x}</b>${W[lg()].n[i][x===1?0:1]}</div>`:"").join("")+'</div>';
+  const OK='<svg class="kp-ok" viewBox="-30 -30 60 60" aria-hidden="true"><path class="kp1" d="M-17-17H17V17H-17z"/><path class="kp2" d="M-17-17H17V17H-17z"/><path class="kp3" pathLength="1" d="M-8 .5-2 6.500 9-6"/></svg>';
+  function say(t,ok){win((ok?OK:"")+`<h2 id="kp-h">${ok?t:w("h")}</h2>${ok?"":`<p>${t}</p>`}${ok&&ok!==true?`<p>${ok}</p>`:""}<button type="button" class="kp-go" style="margin-top:22px">${w("fine")}</button>`);on(".kp-go",shut);}
+  async function open(){
+    if(el)hide(); clearTimeout(tm); const p=prep(),s=state(),h=await handle(),d=await p,any=d.c>0;
+    const tip=same?w(h&&s.t?"same":"pick"):ios?w(s.t?"ios2":"ios"):touch&&navigator.canShare?w("share"):w(s.t?"dl2":"dl");
+    win(`<h2 id="kp-h">${w("h")}</h2><p>${w("p")}</p>${any?nums(d.n):""}<p>${any?s.t?w("last",day(s.t)):w("never"):w("empty")}</p>${any?`<p class="kp-h">${tip}</p><button type="button" class="kp-go">${w("go")}</button>`:'<p style="height:16px"></p>'}<button type="button" class="kp-b">${w("back")}</button><button type="button" class="kp-x">${w("shut")}</button><p class="kp-m">${w("not")} ${any?w("every"):""}</p>`);
+    if(any)on(".kp-go",async()=>{const r=await save();if(r&&kp)say(w("ok"),r.old?w("swapped",day(r.old)):true);}); on(".kp-b",pick); on(".kp-x",shut);
+  }
+
+  /* ── bringing a copy back: also the older files of a single app are understood ── */
+  const full={on:false},ROOM=19e5;
+  const PER=["maghribIsha","afterIsha","beforeFajr","fajrDhuhr","dhuhrAsr","asrMaghrib"];
+  function understand(x){
+    if(!x||typeof x!=="object")return null; const r={date:x.date,ls:{},notes:[],covers:{}},str=v=>JSON.stringify(v);
+    if(x.app==="talib-al-ilm"&&x.ls&&typeof x.ls==="object"){KEYS.forEach(k=>{if(k!==NOTES&&typeof x.ls[k]==="string")r.ls[k]=x.ls[k];});r.notes=Array.isArray(x.notes)?x.notes:[];r.covers=x.covers&&typeof x.covers==="object"?x.covers:{};return r;}
+    if(Array.isArray(x)){r.notes=x.filter(d=>d&&d.id&&Array.isArray(d.blocks));r.notes.forEach(d=>{if(typeof d.cover==="string")r.covers[d.id]=d.cover;delete d.cover;});return r.notes.length?r:null;}
+    const t=x.tasks&&typeof x.tasks==="object"?x.tasks:x; if(PER.some(k=>Array.isArray(t[k]))){r.ls[PLAN]=str(t);return r;}
+    if(Array.isArray(x.ex)){r.ls[GYM]=str(x);return r;}
+    const p=x.progress&&typeof x.progress==="object"?x.progress:x; if(Object.values(p).some(v=>v==="started"||v==="finished")){r.ls.talib_progress=str(p);["reviews","paths","specs"].forEach(k=>{if(x[k]&&typeof x[k]==="object")r.ls["talib_"+k]=str(x[k]);});if(typeof x.madhab==="string")r.ls.talib_madhab=x.madhab;return r;}
+    return null;
+  }
+  function clean(s){ if(typeof s!=="string")return ""; if(!/[<&]/.test(s))return s; const t=document.createElement("template");t.innerHTML=s;
+    (function go(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3)return;if(c.nodeType!==1||/^(SCRIPT|STYLE|IFRAME|OBJECT|TEMPLATE|SVG|MATH|LINK|META)$/i.test(c.nodeName)){c.remove();return;}go(c);const p=c.nodeName==="SPAN"&&c.classList.contains("pg-ref")&&/^\d{1,5}$/.test(c.dataset.p||"")?c.dataset.p:null;
+      if(/^(BR|DIV|P|B|I|U|EM|STRONG|SPAN)$/.test(c.nodeName)){[...c.attributes].forEach(a=>c.removeAttribute(a.name));if(p){c.textContent=c.textContent;c.className="pg-ref";c.setAttribute("contenteditable","false");c.dataset.p=p;}}else c.replaceWith(...c.childNodes);});})(t.content); return t.innerHTML; }
+  async function restore(r){
+    const L=r.ls,mine=k=>obj(get(k)),theirs=k=>obj(L[k]),only=k=>{if(L[k]!=null&&get(k)==null)put(k,L[k]);};
+    if(L.talib_progress){ const a=mine("talib_progress")||{},b=theirs("talib_progress")||{},rank={started:1,finished:2},empty=!Object.keys(a).length; Object.keys(b).forEach(k=>{if(rank[b[k]]>(rank[a[k]]||0))a[k]=b[k];}); put("talib_progress",JSON.stringify(a));
+      const c=mine("talib_reviews")||{},d=theirs("talib_reviews")||{}; Object.keys(d).forEach(k=>{const v=d[k];if(v&&typeof v.due==="string"&&typeof v.stage==="number"&&(!c[k]||(c[k].last||"")<(v.last||"")))c[k]=v;}); put("talib_reviews",JSON.stringify(c));
+      if(empty)["talib_paths","talib_madhab"].forEach(k=>{if(L[k]!=null)put(k,L[k]);}); const s=new Set([...(mine("talib_specs")||[]),...(theirs("talib_specs")||[])].filter(x=>typeof x==="string")); put("talib_specs",JSON.stringify([...s])); put("talib_welcomed","1");put("talib_tutorial_done","1"); }
+    ["talib_paths","talib_madhab","talib_theme","talib_planner_lang","layl_times","layl_fmt","layl_lang","quwwa_lang","fawaaid-lang"].forEach(only);
+    if(L[PLAN]){const a=mine(PLAN)||{},b=theirs(PLAN)||{}; PER.forEach(p=>{const l=Array.isArray(a[p])?a[p]:[],have=new Set(l.flatMap(t=>[t.id,t.t]));a[p]=l.concat((Array.isArray(b[p])?b[p]:[]).filter(t=>t&&typeof t.t==="string"&&!have.has(t.id)&&!have.has(t.t)));}); put(PLAN,JSON.stringify(a));}
+    if(L[GYM]){const a=mine(GYM),b=theirs(GYM); if(b&&Array.isArray(b.ex)){ if(!a||!Array.isArray(a.ex)||!a.ex.length)put(GYM,L[GYM]); else{ a.logs=a.logs||{}; b.ex.forEach(e=>{if(e&&e.id!=null&&!a.ex.some(x=>x.id===e.id))a.ex.push(e);}); Object.keys(b.logs||{}).forEach(id=>{const q=Array.isArray(a.logs[id])?a.logs[id]:[],k=l=>l.t+"/"+l.v,h=new Set(q.map(k));a.logs[id]=q.concat((Array.isArray(b.logs[id])?b.logs[id]:[]).filter(l=>l&&!h.has(k(l)))).sort((x,y)=>String(x.t).localeCompare(String(y.t)));}); put(GYM,JSON.stringify(a)); } }}
+    if(r.notes.length){ const a=mine(NOTES),l=Array.isArray(a)?a:[],at=new Map(l.map((d,i)=>[d.id,i])),take=[],big=new Map(await rows("fawaaid-notes","d"));
+      r.notes.forEach(d=>{ if(!d||typeof d.id!=="string"||!Array.isArray(d.blocks))return; const i=at.get(d.id),v=big.get(d.id); if(i!=null&&l[i].updatedAt>=d.updatedAt||v&&v.s&&v.u>=d.updatedAt)return; d.blocks=d.blocks.filter(b=>b&&typeof b==="object");d.blocks.forEach(b=>{b.html=clean(b.html);}); if(!(d.updatedAt>0))d.updatedAt=Date.now(); take.push(d); if(i!=null)l[i]=d;else l.push(d); });
+      if(take.length){ const t=new Set(take),row=d=>[d.id,{u:d.updatedAt,s:JSON.stringify(d)}],all=JSON.stringify(l);
+        if(all.length<ROOM){ const ok=put(NOTES,all); await write("fawaaid-notes","d",take.map(row)).catch(e=>{if(!ok)throw e;}); }
+        else try{ await write("fawaaid-notes","d",l.filter(d=>{const v=big.get(d.id);return t.has(d)||!v||v.s&&v.u<d.updatedAt;}).map(row)); let n=2; const few=l.slice().sort((x,y)=>y.updatedAt-x.updatedAt).filter(d=>{const k=JSON.stringify(d).length+1;return n+k<ROOM&&(n+=k);}); put(NOTES+"-more","1");put(NOTES,JSON.stringify(few)); }catch(e){ if(!put(NOTES,all))throw e; } }   // as in Fawāʾid: the quick store takes only a part
+      const c=new Set((await rows("fawaaid-covers","c")).map(x=>x[0])); await write("fawaaid-covers","c",Object.entries(r.covers).filter(([k,v])=>!c.has(k)&&typeof v==="string"&&/^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]+$/.test(v))).catch(()=>{}); put("talib-welcomed","1"); }
+    const ls=here(),s=state(); keep({...s,t:s.t||Date.parse(r.date)||Date.now(),m:mark(ls),n:count(ls,notesIn(ls)).reduce((x,y)=>x+y),f:s.f||Date.now()});
+  }
+  function pick(){const i=document.createElement("input");i.type="file";i.accept=".json,application/json";i.style.display="none";document.body.appendChild(i);i.onchange=()=>{const f=i.files[0];i.remove();if(f)read(f);};i.click();setTimeout(()=>i.remove(),6e5);}
+  async function read(f){
+    let r=null;try{r=understand(JSON.parse(await f.text()));}catch(e){} if(!r){say(w("bad"));return;}
+    const n=count(r.ls,r.notes.length),t=Date.parse(r.date); win(`<h2 id="kp-h">${w("q")}</h2>${t?`<p>${w("from",day(t))}</p>`:""}${nums(n)}<p>${w("keep")}</p><button type="button" class="kp-go" style="margin-top:20px">${w("take")}</button><button type="button" class="kp-x">${w("no")}</button>`);
+    on(".kp-x",shut); on(".kp-go",async e=>{e.currentTarget.disabled=true;if(o.flush)try{o.flush();}catch(_){} try{await restore(r);}catch(_){say(w("err"));return;} try{sessionStorage.setItem("talib_back","1");}catch(_){} try{history.replaceState(null,"",location.pathname+location.search);}catch(_){} location.reload();});
+  }
+  return{ start(x){o=x||{};check(5000);let b=0;try{b=sessionStorage.getItem("talib_back");sessionStorage.removeItem("talib_back");}catch(e){} if(b)setTimeout(()=>say(w("done"),true),o.late||500);}, check,open,pick,read,save,shut,full(){if(!full.on){full.on=true;setTimeout(()=>say(w("full")),400);}},isOpen:()=>!!kp,words:w,
+    _:{collect,restore,understand,mark,here,state,due} };
 })();
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&BACKUP.isOpen()){e.preventDefault();e.stopPropagation();BACKUP.shut();}},true);
 /* ask the browser to keep the data even when the device runs low (no question appears in these browsers) */
 function keepStorage(){if(keepStorage.done)return;keepStorage.done=true;try{if(navigator.storage&&navigator.storage.persist&&!/firefox/i.test(navigator.userAgent))navigator.storage.persist().catch(()=>{});}catch(e){}}
 function load(){let d=null;try{d=JSON.parse(read(KEY));}catch(e){}adopt(d&&Array.isArray(d.ex)?d:{v:1,ex:[],logs:{},sel:null});}
-function save(){if(DB.ex.length)keepStorage();BACKUP.check(1600);try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+function save(){if(DB.ex.length)keepStorage();BACKUP.check(1600);try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){BACKUP.full();}}
 const exById=id=>DB.ex.find(e=>e.id===id),logsOf=id=>Array.isArray(DB.logs[id])?DB.logs[id]:[];
 const today=()=>{const d=new Date(),p=x=>String(x).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());};
 const fmt=v=>v==null||isNaN(v)?"—":String(Math.round(v*100)/100);
@@ -575,16 +701,10 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("player
 
 /* ── language, data ── */
 function openLang(){$("langOpts").innerHTML=Object.keys(LANG).map(c=>`<button class="lo cut act h${c===cur?" on":""}" onclick="setLang('${c}')">${LANG[c].name}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>`).join("");openScrim("langScrim");}
-function setLang(c){cur=c;try{localStorage.setItem(LKEY,c);}catch(e){}closeSheets();words();}
-async function exportData(){if(await saveFile("quwwa-backup-"+today()+".json",JSON.stringify(DB,null,2),"application/json"))BACKUP.done();}
-function importData(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.ex))throw 0;adopt(d);save();BACKUP.done();closeSheets();render();toast(T("tRestored"),DB.ex.length+"");}catch(e){alert(T("alertImport"));}};r.onerror=()=>alert(T("alertRead"));r.readAsText(f);ev.target.value="";}
+function setLang(c){cur=c;try{localStorage.setItem(LKEY,c);localStorage.setItem("talib_lang",c);}catch(e){}closeSheets();words();}
+function exportData(){closeSheets();setTimeout(BACKUP.open,240);}
+function importData(){closeSheets();setTimeout(BACKUP.pick,0);}
 function resetAll(){ask(T("confReset"),T("resetEverything"),()=>{try{localStorage.removeItem(KEY);}catch(e){}load();save();render();});}
-async function saveFile(name,text,mime){
-  const blob=new Blob([text],{type:mime});
-  if(navigator.canShare&&matchMedia("(pointer:coarse)").matches)try{const f=new File([blob],name,{type:mime});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return true;}}catch(e){if(e&&e.name==="AbortError")return false;}
-  try{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);return true;}catch(e){alert(T("alertSave"));return false;}
-}
-
 /* ── sheets ── */
 let back=null,openId=null;
 function openScrim(id){if(!openId)back=document.activeElement;document.querySelectorAll(".scrim.show").forEach(s=>s.classList.remove("show"));openId=id;$(id).classList.add("show");const s=$(id).firstElementChild;s.style.removeProperty("--dy");s.scrollTop=0;s.tabIndex=-1;s.focus({preventScroll:true});document.body.classList.add("lock");$("app").inert=true;}
@@ -601,12 +721,12 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(openId)closeShee
 function toast(a,v,gold){const e=$("toast");e.innerHTML=(gold?Q+`<span><b>${a}</b>${esc(v)}</span>`:`<svg class="tk" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span>${a} · ${esc(v)}</span>`);e.classList.toggle("gold",!!gold);e.classList.add("show");clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove("show"),2600);}
 function gild(){const l=$("logo");if(calm.matches){l.classList.remove("wait");return;}l.classList.remove("run");void l.offsetWidth;l.classList.add("run");clearTimeout(l.t);l.t=setTimeout(()=>l.classList.remove("wait","run"),2200);}
 
-load();{const l=read(LKEY),n=(navigator.language||"en").slice(0,2);cur=LANG[l]?l:LANG[n]?n:"en";}
+load();{const l=read(LKEY),n=(read("talib_lang")||navigator.language||"en").slice(0,2);cur=LANG[l]?l:LANG[n]?n:"en";}
 {CW=$("cbox").clientWidth;CH=$("cbox").clientHeight;DPR=Math.min(3,devicePixelRatio||1);cv.width=CW*DPR;cv.height=CH*DPR;}
 words();new ResizeObserver(size).observe($("cbox"));document.fonts.load("italic 700 21px 'Barlow Condensed'").then(()=>{if(mode==="still")frame(performance.now());});
 $("logo").classList.add("wait");setTimeout(gild,120);
 if(location.protocol==="https:"&&"serviceWorker" in navigator)try{if(self===top)navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(e){}
-BACKUP.start({key:"quwwa_backup",text:{de:"Sichere dein Training",en:"Back up your training"},save:exportData,has:()=>DB.ex.length>0,count:()=>0,busy:()=>!!openId||$("player").classList.contains("show")||$("toast").classList.contains("show")||!!document.getElementById("ia")||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||"")});
+BACKUP.start({busy:()=>!!openId||$("player").classList.contains("show")||$("toast").classList.contains("show")||!!document.getElementById("ia")||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||"")});
 </script>
 </body>
 </html>
